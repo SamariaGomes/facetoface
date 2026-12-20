@@ -1,0 +1,177 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@keyframes avatar-breathe {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-2.5px); }
+}
+
+@keyframes avatar-blink {
+  0%, 45%, 49%, 100% { transform: scaleY(1); }
+  47% { transform: scaleY(0.12); }
+}
+
+@keyframes avatar-nod {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  35% { transform: translateY(3px) rotate(3deg); }
+  70% { transform: translateY(-1px) rotate(-2deg); }
+}
+
+@keyframes avatar-head-shake {
+  0%, 100% { transform: translateX(0px); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+
+@keyframes avatar-head-question {
+  0%, 100% { transform: rotate(0deg) translateY(0px); }
+  50% { transform: rotate(-6deg) translateY(-2px); }
+}
+
+@keyframes hand-pop {
+  0% { transform: scale(0.92); opacity: 0.7; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes arm-l-idle {
+  0%, 100% { transform: rotate(8deg); }
+  50% { transform: rotate(13deg); }
+}
+@keyframes arm-r-idle {
+  0%, 100% { transform: rotate(-8deg); }
+  50% { transform: rotate(-13deg); }
+}
+
+@keyframes arm-l-wave {
+  0%, 100% { transform: rotate(10deg); }
+  50% { transform: rotate(14deg); }
+}
+@keyframes arm-r-wave {
+  0%, 100% { transform: rotate(-125deg); }
+  25% { transform: rotate(-145deg); }
+  50% { transform: rotate(-115deg); }
+  75% { transform: rotate(-145deg); }
+}
+
+/* Ajuda: as duas mãos se aproximam na frente do tronco e sobem juntas */
+@keyframes arm-l-help {
+  0%, 100% { transform: rotate(52deg) translateY(2px); }
+  50% { transform: rotate(62deg) translateY(-6px); }
+}
+@keyframes arm-r-help {
+  0%, 100% { transform: rotate(-56deg) translateY(2px); }
+  50% { transform: rotate(-66deg) translateY(-6px); }
+}
+
+/* Alergia (Libras): braço esquerdo estendido, mão direita "coçando" em vai e vem */
+@keyframes arm-l-allergy {
+  0%, 100% { transform: rotate(58deg); }
+  50% { transform: rotate(60deg); }
+}
+@keyframes arm-r-allergy {
+  0%, 100% { transform: rotate(-84deg) translateX(0px); }
+  25% { transform: rotate(-94deg) translateX(-4px); }
+  50% { transform: rotate(-82deg) translateX(2px); }
+  75% { transform: rotate(-94deg) translateX(-4px); }
+}
+
+/* Repetir: movimento circular de retorno na frente do corpo */
+@keyframes arm-l-repeat {
+  0%, 100% { transform: rotate(42deg); }
+  50% { transform: rotate(50deg); }
+}
+@keyframes arm-r-repeat {
+  0% { transform: rotate(-56deg) translateY(0px); }
+  25% { transform: rotate(-74deg) translateY(-4px); }
+  50% { transform: rotate(-88deg) translateY(2px); }
+  75% { transform: rotate(-66deg) translateY(4px); }
+  100% { transform: rotate(-56deg) translateY(0px); }
+}
+
+@keyframes arm-l-chest {
+  0%, 100% { transform: rotate(22deg); }
+  50% { transform: rotate(30deg); }
+}
+@keyframes arm-r-chest {
+  0%, 100% { transform: rotate(-68deg); }
+  50% { transform: rotate(-88deg); }
+}
+
+@keyframes arm-l-pulse {
+  0%, 100% { transform: rotate(48deg); }
+  50% { transform: rotate(56deg); }
+}
+@keyframes arm-r-pulse {
+  0%, 100% { transform: rotate(-82deg); }
+  35%, 65% { transform: rotate(-98deg); }
+}
+
+@keyframes arm-l-open {
+  0%, 100% { transform: rotate(68deg); }
+  50% { transform: rotate(86deg); }
+}
+@keyframes arm-r-open {
+  0%, 100% { transform: rotate(-68deg); }
+  50% { transform: rotate(-86deg); }
+}
+
+@keyframes arm-r-chin {
+  0%, 100% { transform: rotate(-128deg); }
+  50% { transform: rotate(-148deg); }
+}
+
+@keyframes arm-r-thankyou {
+  0%, 100% { transform: rotate(-142deg); }
+  50% { transform: rotate(-88deg); }
+}
+
+@keyframes arm-r-shake-side {
+  0%, 100% { transform: rotate(-108deg); }
+  25% { transform: rotate(-126deg); }
+  75% { transform: rotate(-92deg); }
+}
+
+.avatar-body { animation: avatar-breathe 2.8s ease-in-out infinite; }
+.avatar-head-nod { transform-box: fill-box; transform-origin: center; animation: avatar-nod 1.1s ease-in-out infinite; }
+.avatar-head-shake { transform-box: fill-box; transform-origin: center; animation: avatar-head-shake 0.9s ease-in-out infinite; }
+.avatar-head-question { transform-box: fill-box; transform-origin: center; animation: avatar-head-question 1.5s ease-in-out infinite; }
+.avatar-eye { transform-box: fill-box; transform-origin: center; animation: avatar-blink 4s ease-in-out infinite; }
+.hand-stage { animation: hand-pop 0.22s ease-out; }
+
+.arm-left { transform-box: view-box; transform-origin: 62px 104px; }
+.arm-right { transform-box: view-box; transform-origin: 138px 104px; }
+
+.sign-idle-l { animation: arm-l-idle 2.8s ease-in-out infinite; }
+.sign-idle-r { animation: arm-r-idle 2.8s ease-in-out infinite; }
+.sign-hello-l { animation: arm-l-wave 1.5s ease-in-out infinite; }
+.sign-hello-r { animation: arm-r-wave 1.1s ease-in-out infinite; }
+.sign-howareyou-l { animation: arm-l-open 1.4s ease-in-out infinite; }
+.sign-howareyou-r { animation: arm-r-open 1.4s ease-in-out infinite; }
+.sign-good-l { animation: arm-l-idle 2s ease-in-out infinite; }
+.sign-good-r { animation: arm-r-chin 1.3s ease-in-out infinite; }
+.sign-yes-l { animation: arm-l-idle 2s ease-in-out infinite; }
+.sign-yes-r { animation: arm-r-chest 1s ease-in-out infinite; }
+.sign-no-l { animation: arm-l-idle 2s ease-in-out infinite; }
+.sign-no-r { animation: arm-r-shake-side 0.85s ease-in-out infinite; }
+.sign-please-l { animation: arm-l-idle 2s ease-in-out infinite; }
+.sign-please-r { animation: arm-r-chest 1.5s ease-in-out infinite; }
+.sign-help-l { animation: arm-l-help 1.3s ease-in-out infinite; }
+.sign-help-r { animation: arm-r-help 1.3s ease-in-out infinite; }
+.sign-doctor-l { animation: arm-l-pulse 1.3s ease-in-out infinite; }
+.sign-doctor-r { animation: arm-r-pulse 1.3s ease-in-out infinite; }
+.sign-allergy-l { animation: arm-l-allergy 1.2s ease-in-out infinite; }
+.sign-allergy-r { animation: arm-r-allergy 0.9s ease-in-out infinite; }
+.sign-pain-l { animation: arm-l-chest 1.1s ease-in-out infinite; }
+.sign-pain-r { animation: arm-r-chest 1.1s ease-in-out infinite; }
+.sign-water-l { animation: arm-l-idle 2s ease-in-out infinite; }
+.sign-water-r { animation: arm-r-chin 1.1s ease-in-out infinite; }
+.sign-bathroom-l { animation: arm-l-idle 2s ease-in-out infinite; }
+.sign-bathroom-r { animation: arm-r-shake-side 1.1s ease-in-out infinite; }
+.sign-repeat-l { animation: arm-l-repeat 1.4s ease-in-out infinite; }
+.sign-repeat-r { animation: arm-r-repeat 1.4s ease-in-out infinite; }
+.sign-thankyou-l { animation: arm-l-idle 2s ease-in-out infinite; }
+.sign-thankyou-r { animation: arm-r-thankyou 1.4s ease-in-out infinite; }
+.sign-howmuch-l { animation: arm-l-idle 2s ease-in-out infinite; }
+.sign-howmuch-r { animation: arm-r-chest 1.1s ease-in-out infinite; }
+.sign-lost-l { animation: arm-l-open 1.4s ease-in-out infinite; }
+.sign-lost-r { animation: arm-r-open 1.4s ease-in-out infinite; }
